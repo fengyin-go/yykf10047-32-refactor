@@ -9,10 +9,12 @@ class ConclusionService(BaseModuleService):
         if action == "结论审核" and entry.get("status") == "已确认":
             from app.store import store
             pref = entry.get("关联方案", "")
+            if not pref:
+                return
             for row in store.rows("protocol"):
                 if row.get("方案编号") == pref:
                     row["附注"] = (row.get("附注", "") + " [已被结论锁定]").strip()
-                break
+                    break
     MODULE = "conclusion"
     ENTITY = "实验结论"
     OPERATION_TERM = "结论审核"

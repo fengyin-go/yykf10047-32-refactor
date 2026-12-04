@@ -29,3 +29,13 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class ExportAcceptPayload(BaseModel):
+    """导出受理请求：条件也可放在 query string，body 里的 filters 会合并。"""
+
+    filters: dict[str, Any] = Field(default_factory=dict)
+    keyword: str | None = None
+    status: str | None = None
+    offset: int = Field(default=0, ge=0)
+    limit: int | None = Field(default=None, ge=1)
